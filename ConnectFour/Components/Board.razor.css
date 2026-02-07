@@ -1,0 +1,156 @@
+﻿.board {
+    display: grid;
+    grid-template-columns: repeat(7, 70px);
+    grid-template-rows: repeat(6, 70px);
+    gap: 8px;
+    background-color: var(--board-bg);
+    padding: 10px;
+    width: fit-content;
+    position: relative;
+}
+
+.container {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    /* This creates the white "holes" in the yellow board */
+    .container > span {
+        width: 60px;
+        height: 60px;
+        background-color: white;
+        border-radius: 50%;
+    }
+
+/* Game piece base styling */
+[class*="player"] {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    position: absolute;
+    animation: drop-anim 0.5s forwards;
+}
+
+.player1 {
+    background-color: var(--player1);
+}
+
+.player2 {
+    background-color: var(--player2);
+}
+
+/* Column positioning - Adjusted to center inside 70px grid columns */
+.col0 {
+    left: 15px;
+}
+
+.col1 {
+    left: 93px;
+}
+
+.col2 {
+    left: 171px;
+}
+
+.col3 {
+    left: 249px;
+}
+
+.col4 {
+    left: 327px;
+}
+
+.col5 {
+    left: 405px;
+}
+
+.col6 {
+    left: 483px;
+}
+
+/* Row positioning - Adjusted to match the grid rows starting from the top of the board */
+.drop0 {
+    top: 15px;
+}
+
+.drop1 {
+    top: 93px;
+}
+
+.drop2 {
+    top: 171px;
+}
+
+.drop3 {
+    top: 249px;
+}
+
+.drop4 {
+    top: 327px;
+}
+
+.drop5 {
+    top: 405px;
+}
+
+@keyframes drop-anim {
+    0% {
+        transform: translateY(-500px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+/* Layout for the extra features at the bottom */
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 558px; /* Matches board width */
+}
+
+/* Styled Session Score box */
+.score-board {
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #fdfdfd;
+    min-width: 150px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Styled Move History box with scrollbar */
+.move-history {
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    background-color: #ffffff;
+    width: 250px;
+    max-height: 200px;
+    overflow-y: scroll; /* Ensures scrollbar appears as shown in screenshots */
+}
+
+    .move-history h5, .score-board h5 {
+        margin-top: 0;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 5px;
+    }
+
+    .move-history ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .move-history li {
+        padding: 5px 0;
+        border-bottom: 1px solid #f0f0f0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 14px;
+    }
